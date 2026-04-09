@@ -5,31 +5,39 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
-
+import Listings from "./pages/Listings";
+import ListingDetail from "./pages/ListingDetail";
+import Agents from "./pages/Agents";
+import AgentDetail from "./pages/AgentDetail";
+import AgentOnboarding from "./pages/AgentOnboarding";
+import Neighborhoods from "./pages/Neighborhoods";
+import MarketStats from "./pages/MarketStats";
+import MLSIntegration from "./pages/MLSIntegration";
+import Contact from "./pages/Contact";
 
 function Router() {
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
+      <Route path="/" component={Home} />
+      <Route path="/listings" component={Listings} />
+      <Route path="/listing/:id" component={ListingDetail} />
+      <Route path="/agents" component={Agents} />
+      <Route path="/agent/:id" component={AgentDetail} />
+      <Route path="/agent-onboarding" component={AgentOnboarding} />
+      <Route path="/neighborhoods" component={Neighborhoods} />
+      <Route path="/market-stats" component={MarketStats} />
+      <Route path="/mls-integration" component={MLSIntegration} />
+      <Route path="/contact" component={Contact} />
+      <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
   );
 }
 
-// NOTE: About Theme
-// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
-//   to keep consistent foreground/background color across components
-// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
-
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme="light"
-        // switchable
-      >
+      <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
           <Router />
